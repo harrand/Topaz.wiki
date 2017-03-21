@@ -1,6 +1,6 @@
 First-Party Source Files:
-* camera.cpp
-* camera.hpp
+* [camera.cpp](https://github.com/Harrand/Topaz/wiki/Camera)
+* [camera.hpp](https://github.com/Harrand/Topaz/wiki/Camera)
 * command.cpp
 * command.hpp
 * datatranslation.cpp
