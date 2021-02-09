@@ -1,5 +1,3 @@
-# Demos
-
 ## Purpose of Demos
 
 Many modules contain one or more demos. Demos are small, self-contained Topaz programs designed to show-off a specific feature. They are *not* unit-tests. The intended use for demos is for non-automated (manual) acceptance-testing, integration-testing and regression-testing. Unit-tests can only give you so much by themselves.
