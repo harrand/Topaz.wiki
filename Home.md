@@ -1,4 +1,4 @@
-Welcome to the Topaz wiki!
+# Welcome to the Topaz wiki!
 
 ***
 
