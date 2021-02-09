@@ -1,6 +1,6 @@
 # Welcome to the Topaz wiki!
 
-**Please note that any information you read on this Wiki is not relevant to Topaz-1.**
+**Please note that any information you read on this Wiki is not relevant to [Topaz-1.0](https://github.com/Harrand/Topaz/tree/Topaz1.0).**
 
 ***
 
