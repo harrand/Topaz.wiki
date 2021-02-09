@@ -18,7 +18,19 @@ There is no pseudo-target which depends on all demos, unlike the unit-tests.
 
 ***
 
-### List of Recommended Demos
+## Build & Run a Demo
+1. Ensure you have a valid checkout of Topaz. Note that Topaz-1 does not have any demos, and your checkout must be from the 15th December 2019 or later.
+2. Run the configure python script in the root directory depending on which build config you would like (debug/release). Debug is recommended as you will have more information incase something goes wrong for you. Example: When targetting MinGW Makefiles on Debug, I would navigate to the Topaz root directory and then run `python configure_debug.py MinGW Makefiles`.
+3. Navigate to the build/config directory and invoke `make topaz_x_demo` to build your desired demo. See the list of recommended demos below for inspiration.
+4. Assuming it built successfully, run the demo. The expected location of demo executables was explained above.
+
+Example:
+1. Done on the 9th February 2021.
+2. cd Topaz && "python configure_debug.py MinGW Makefiles"
+3. cd build/debug && "mingw32-make topaz_terrain_demo"
+4. "demo/render/topaz_terrain_demo" executes the demo as expected.
+
+## List of Recommended Demos
 
 Topaz Core (tz)
 * 'topaz_window_demo' | Simply opens a new, empty Topaz window. This is the Topaz equivalent to 'Hello World!' If this doesn't run, you have some troubleshooting to do.
