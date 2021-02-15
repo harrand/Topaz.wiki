@@ -146,3 +146,7 @@ while(!window.is_close_requested())
     window.update(); // Also must be done every frame, or the OS might think the window is inactive and kill it.
 }
 ```
+
+## Notes
+You may notice that the triangle is one-sided. This is because Topaz culls back-faces by default, unlike normal OpenGL programs where no culling is performed by default. You can use the debug-ui to enable/disable this if you like, however you can also programmatically disable culling by placing the following code fragment somewhere within the render setup (after `tz::initialise(...)` and its brace but before the update loop):
+`tz::get().render_settings().set_culling(tz::RenderSettings::CullTarget::Nothing);`
