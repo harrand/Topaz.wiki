@@ -15,4 +15,5 @@ int main()
 }
 ```
 ![Running the application](https://i.imgur.com/tn63xdo.png)
+
 If you didn't run into any compile/linker errors and CMake didn't hassle you, then huzzah! You have an application.
