@@ -30,7 +30,7 @@ my_texture.set_data(my_image_data); // my_texture now contains the given image d
 
 Note: If a given `tz::gl::Texture` already contains image data of some format F, then sending new image data of the same dimensions and with the same format F, then the underlying GPU-friendly data-store is not reallocated. This vastly reduces driver overhead. While this is available to normal texture aswell as terminal textures, the benefit of this is much more clear-cut with terminal textures.
 
-### Binding Textures
+### Non-terminal Textures
 Non-terminal textures must always be bound to an existing `tz::gl::ShaderProgram`. To do this, a texture index must be known aswell as a string representing the sampler-name used in the shader source. See the following example:
 
 ```cpp
@@ -42,7 +42,17 @@ my_shader_program.attach_texture(0, &some_tex, "my_sampler");
 
 In this example, the sampler within the source of `my_shader_program` with the name "my_sampler" will represent the image-data stored within `some_tex`.
 
-### Bindless Textures
+### Terminal Textures
+
+A non-terminal texture can be turned into a terminal texture, but turning a terminal texture back into a non-terminal one is impossible. This is done as follows:
+```cpp
+tz::gl::Texture my_texture = ...; // my_texture is a non-terminal texture.
+my_texture.set_data(some_global_image_data); // *essential*: make sure you set the texture image data to your desired format/dimensions like this before making it terminal. once it is terminal, attempting to change these again will assert. in addition, if you don't set anything at all, then trying to give the texture some image data will also assert for the same reason!
+my_texture.make_terminal(); // my_texture is now a terminal texture.
+// note that my_texture.set_data(...) is valid, but only if the new image data format and dimensions match that currently stored within my_texture.
+```
+
+Terminal textures are slightly different from non-terminal textures and may be preferable depending on your use-case. Unlike non-terminal textures, terminal textures cannot be resized, or have their underlying image format changed. However, image data can still be manipulated with another call to `set_data(...)` for both types (for terminal, make sure the new image data has the same format/dimensions as the previous otherwise you will 
 
 Using `tz::render`, devices can be provided a UBO/SSBO containing bindless texture handles if you wish to use textures bindlessly. A minimal example of this can be found below:
 
