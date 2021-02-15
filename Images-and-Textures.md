@@ -30,8 +30,61 @@ my_texture.set_data(my_image_data); // my_texture now contains the given image d
 
 Note: If a given `tz::gl::Texture` already contains image data of some format F, then sending new image data of the same dimensions and with the same format F, then the underlying GPU-friendly data-store is not reallocated. This vastly reduces driver overhead. While this is available to normal texture aswell as terminal textures, the benefit of this is much more clear-cut with terminal textures.
 
-### Shader Interaction
+### Binding Textures
+Non-terminal textures must always be bound to an existing `tz::gl::ShaderProgram`. To do this, a texture index must be known aswell as a string representing the sampler-name used in the shader source. See the following example:
+
+```cpp
+tz::gl::Texture some_tex = ...;
+tz::gl::ShaderProgram my_shader_program = ...;
+
+my_shader_program.attach_texture(0, &some_tex, "my_sampler");
+```
+
+In this example, the sampler within the source of `my_shader_program` with the name "my_sampler" will represent the image-data stored within `some_tex`.
 
 ### Bindless Textures
 
-Using `tz::render`, devices can be provided a UBO/SSBO containing bindless texture handles if you wish to use textures bindlessly. An example of this can be found in the [tz::gl Bindless Texture Demo](https://github.com/Harrand/Topaz/blob/master/demo/gl/bindless_texture_demo.cpp)
+Using `tz::render`, devices can be provided a UBO/SSBO containing bindless texture handles if you wish to use textures bindlessly. A minimal example of this can be found below:
+
+```cpp
+tz::gl::Texture some_tex = ...; // some_tex is currently a non-terminal texture.
+tz::gl::SSBO texture_buffer = ...; // texture_buffer is a non-terminal buffer simply storing a single bindless texture.
+some_tex.make_terminal() // some_tex is now a terminal texture.
+tz::gl::BindlessTextureHandle tex_handle = some_tex.get_terminal_handle(); // retrieve an opaque handle representing some_tex.
+texture_buffer.send(&tex_handle); // send the opaque handle to SSBO data to be used in the shader.
+
+tz::render::Device my_device = ...; // the device we're going to render with.
+my_device.add_resource_buffer(&texture_buffer); // tell the device that the SSBO data is needed in the next render invocation.
+// do rendering...
+```
+
+In addition, a full example of this can be found in the [tz::gl Bindless Texture Demo](https://github.com/Harrand/Topaz/blob/master/demo/gl/bindless_texture_demo.cpp)
+
+### Dynamic Texture Streaming
+Terminal textures can be used bindlessly and so avoid state. State is a massive roadblock in the issue of dynamically manipulating image-data CPU/GPU-side without significant headache and overhead. So long as the underlying image data format and dimensions never change, it is feasible to achieve dynamic image data manipulation. See the following example:
+
+```cpp
+tz::gl::Image<tz::gl::PixelRGBA8> random_noise() {...} // let's say this function always generates a 1024x1024 image, but the image data itself is randomised and changes every time.
+
+void setup_texture()
+{
+    tz::gl::Texture noise_tex;
+    tz::gl::SSBO& some_buffer = ...; // has enough storage to hold a bindless handle. is used in a render::Device but assume the device is already setup and aware of the SSBO.
+    noise_tex.set_data(random_noise()); // initial data set.
+    noise_tex.make_terminal(); // noise_tex is now a terminal texture. its dimensions and format must no longer change.
+    tz::gl::BindlessTextureHandle noise_handle = noise_tex.get_terminal_handle();
+    some_buffer.send(&noise_handle); // send the handle to the SSBO like before.
+    // setup the rest of the device properties and proceed to render loop...
+}
+
+void render_loop_update_noise(bool regenerate_noise, tz::gl::Texture& noise_tex)
+{
+    // assume this is invoked every frame. noise_tex is provided from the render setup before.
+    if(regenerate_noise)
+    {
+        noise_tex.set_data(random_noise()); // same dimensions/format as before, but the image data is now different. nothing else needs to be done now; the device/SSBO already know about this textures underlying image data so the change will appear in the next render invocation. no additional headaches.
+    }
+}
+```
+
+If the example is too brief to understand, then a real-world example of this can be found within the [tz::render Terrain Demo](https://github.com/Harrand/Topaz/blob/master/demo/render/terrain_demo.cpp)
