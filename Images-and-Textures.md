@@ -42,6 +42,8 @@ my_shader_program.attach_texture(0, &some_tex, "my_sampler");
 
 In this example, the sampler within the source of `my_shader_program` with the name "my_sampler" will represent the image-data stored within `some_tex`.
 
+In addition, a full example of this can be found in the [tz::gl Graphics Demo](https://github.com/Harrand/Topaz/blob/master/demo/gl/graphics_demo.cpp).
+
 ### Terminal Textures
 
 A non-terminal texture can be turned into a terminal texture, but turning a terminal texture back into a non-terminal one is impossible. This is done as follows:
@@ -69,7 +71,7 @@ my_device.add_resource_buffer(&texture_buffer); // tell the device that the SSBO
 // do rendering...
 ```
 
-In addition, a full example of this can be found in the [tz::gl Bindless Texture Demo](https://github.com/Harrand/Topaz/blob/master/demo/gl/bindless_texture_demo.cpp)
+In addition, a full example of this can be found in the [tz::gl Bindless Texture Demo](https://github.com/Harrand/Topaz/blob/master/demo/gl/bindless_texture_demo.cpp).
 
 ### Dynamic Texture Streaming
 Terminal textures can be used bindlessly and so avoid state. State is a massive roadblock in the issue of dynamically manipulating image-data CPU/GPU-side without significant headache and overhead. So long as the underlying image data format and dimensions never change, it is feasible to achieve dynamic image data manipulation. See the following example:
@@ -98,4 +100,4 @@ void render_loop_update_noise(bool regenerate_noise, tz::gl::Texture& noise_tex)
 }
 ```
 
-If the example is too brief to understand, then a real-world example of this can be found within the [tz::render Terrain Demo](https://github.com/Harrand/Topaz/blob/master/demo/render/terrain_demo.cpp)
+If the example is too brief to understand, then a real-world example of this can be found within the [tz::render Terrain Demo](https://github.com/Harrand/Topaz/blob/master/demo/render/terrain_demo.cpp).
