@@ -48,6 +48,7 @@ A non-terminal texture can be turned into a terminal texture, but turning a term
 ```cpp
 tz::gl::Texture my_texture = ...; // my_texture is a non-terminal texture.
 my_texture.set_data(some_global_image_data); // *essential*: make sure you set the texture image data to your desired format/dimensions like this before making it terminal. once it is terminal, attempting to change these again will assert. in addition, if you don't set anything at all, then trying to give the texture some image data will also assert for the same reason!
+// note that if you only know the format/dimensions but dont have any initial image data, you can simply use tz::gl::Texture::resize(tz::gl::TextureDataDescriptor) instead.
 my_texture.make_terminal(); // my_texture is now a terminal texture.
 // note that my_texture.set_data(...) is valid, but only if the new image data format and dimensions match that currently stored within my_texture.
 ```
