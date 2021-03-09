@@ -10,5 +10,5 @@
 * This is some placeholder text.
 * So is this.
 ## Demos and Tests
-* [Introduction to Demos](https://github.com/Harrand/Topaz/wiki/Demos)
-* [Introduction to Tests](https://github.com/Harrand/Topaz/wiki/Tests)
+* [Introduction to Demos](https://github.com/Harrand/Topaz/wiki/Introduction-to-Demos)
+* [Introduction to Tests](https://github.com/Harrand/Topaz/wiki/Introduction-to-Tests)
