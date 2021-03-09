@@ -8,7 +8,7 @@ Unit-tests are created to automatically test a single feature of the engine. The
 
 Each test is registered in test/CMakeLists.txt which each create a new target that is dependent on the current local version of Topaz. When building the project, your build system should accept target names of the following syntax:
 `tz_x_test`
-This is the same target name format regardless of the module containing the demo. For example, the test for tz::render::Device will be called tz_device_test.
+This is the same target name format regardless of the module containing the test. For example, the test for tz::render::Device will be called tz_device_test.
 
 When building a test, by default the executable can be found within "build/<debug/release>/<module_name>/tz_x_test". For example, after building 'tz_device_test' on Debug using the default configuration scripts, the result can be found at "Topaz/build/debug/test/render/tz_device_test".
 
