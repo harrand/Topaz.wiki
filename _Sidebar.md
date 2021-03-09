@@ -10,4 +10,4 @@
 * So is this.
 ## Demos and Tests
 * [Demos](https://github.com/Harrand/Topaz/wiki/Demos)
-* TODO: Page for unit tests
+* [Tests](https://github.com/Harrand/Topaz/wiki/Tests)
