@@ -1,3 +1,5 @@
+Note: This is for Topaz-2 and has not yet been updated for Topaz-3. TODO.
+
 ## Purpose of Tests
 
 Unit-tests are created to automatically test a single feature of the engine. They are not designed to be useable programs with visual feedback, only returning a result code indicating success/failure.
