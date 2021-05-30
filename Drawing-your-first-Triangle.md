@@ -13,7 +13,8 @@ Like many libraries, Topaz must be initialised and terminated and it is your res
 #include "core/tz.hpp"
 int main()
 {
-    tz::initialise("My First Triangle!", tz::invisible_tag); // invisible window for now.
+    constexpr tz::GameInfo info{"My First Triangle", tz::EngineInfo::Version{1, 0, 0}, tz::info()};
+    tz::initialise(info); // invisible window for now.
     {
         std::cout << "Hello World!";
     }
@@ -23,21 +24,17 @@ int main()
 ```
 After making this change, you will be able to use all Topaz features. It is recommended you use braces to introduce an additional scope between initialise and terminate. Various Topaz concepts do essential cleanup upon destruction, and without the extra scope their destruction will take place after `tz::terminate()` which is going to cause significant issues.
 
-We're currently hiding the window because we're not attempting to display it. Let's fix that!
 ```cpp
 #include <iostream>
 #include "core/tz.hpp"
 int main()
 {
-    tz::initialise("My First Triangle!"); // this will display a window without the invisible tag.
+    constexpr tz::GameInfo info{"My First Triangle", tz::EngineInfo::Version{1, 0, 0}, tz::info()};
+    tz::initialise(info); // invisible window for now.
     {
-        tz::IWindow& window = tz::get().window(); // represents a window. this will have "My First Triangle" as its title. you could change this if you wanted. see the documentation for tz::IWindow for more information.
-        // let's create an update-loop for the window.
-        while(!window.is_close_requested())
+        while(!tz::window().is_close_requested())
         {
-            // Rendering operations will go here. Including clearing the window once we have something drawing.
-            tz::update(); // Invoke the global update pipeline. This must be done every frame to update any debug-ui and poll for input events.
-            window.update(); // Also must be done every frame, or the OS might think the window is inactive and kill it.
+            tz::window().update();
         }
     }
     tz::terminate();
@@ -49,104 +46,168 @@ int main()
 Meshes are part of the graphics library (tz::gl), so we will have an additional include and get used to a new namespace. Let's create a very simple indexed triangle mesh before we do the update loop.
 ```cpp
 // make sure you #include "gl/mesh.hpp"
-const float vertices[] = {
-	-0.5f, -0.5f, 0.0f, // left  
-	0.5f, -0.5f, 0.0f, // right 
-	0.0f,  0.5f, 0.0f  // top   
+tz::gl::Mesh mesh;
+mesh.vertices =
+{
+    tz::gl::Vertex{{-0.5f, -0.5f, 0.0f}, {1.0f, 0.0f}, {}, {}, {}},
+    tz::gl::Vertex{{0.5f, -0.5f, 0.0f}, {0.0f, 0.0f}, {}, {}, {}},
+    tz::gl::Vertex{{0.5f, 0.5f, 0.0f}, {0.0f, 1.0f}, {}, {}, {}}
 };
-// We could do all of the VBO/IBO setup ourselves to match typical OpenGL tutorials, but we'll use the powerful tz::gl::Manager to do the heavy lifting for us. tz::gl::Manager requires fully-packaged meshes, so we'll have to do a bit of boilerplate:
-tz::gl::IndexedMesh triangle_mesh;
-// the empty braces represent texture coordinates, normals and tangents, none of which we're using.
-triangle_mesh.vertices.push_back(tz::gl::Vertex{{vertices[0], vertices[1], vertices[2]}}, {{}}, {{}}, {{}}, {{}});
-triangle_mesh.vertices.push_back(tz::gl::Vertex{{vertices[3], vertices[4], vertices[5]}}, {{}}, {{}}, {{}}, {{}});
-triangle_mesh.vertices.push_back(tz::gl::Vertex{{vertices[6], vertices[7], vertices[8]}}, {{}}, {{}}, {{}}, {{}});
-triangle_mesh.indices = {0, 1, 2};
+mesh.indices =
+{
+    0, 1, 2
+};
 ```
 
 ## Uploading Mesh Data and Rendering
 
-Now you can create a `tz::gl::Manager` which will take care of uploading vertex data to the GPU for you (don't forget to #include "gl/manager.hpp"!). After doing all of this work, it will spit out an opaque 'Handle' that you can use to refer to the region of VRAM where the vertex data is stored:
+Now you can create a `tz::gl::MeshInput` which can take the mesh created earlier and will be passed to a renderer initialisation soon. `MeshInput` is a derived type of `tz::gl::IRendererInput`, which means that it can be used as an input by a renderer.
 ```cpp
-tz::gl::Manager man;
-tz::gl::Manager::Handle triangle_handle = man.add_mesh(triangle_mesh);
-// Managers can hold many meshes at once. If you need to only choose a specific mesh, then the handles are useful. In this case, the manager will only store the one mesh, so you're free to discard the handle here.
+tz::gl::MeshInput mesh_input{mesh};
 ```
-Now, Managers create their own vertex-array under-the-hood which is where the GPU will find all of the mesh data. We will need to retrieve that vertex-array (known as a `tz::gl::Object`) and bind its state to the GPU so we can render a triangle. This can be done via the unary * operator (essentially dereferencing the Manager). Let's do that and then attempt to draw it.
-
+Now that the input is ready, we need to describe what the render-pass looks like. As the render-pass is going to be trivial, this is very easy:
 ```cpp
-tz::gl::Object* manager_object = *man;
-
-// Update loop!
-while(!window.is_close_requested())
-{
-    // Clear the window's framebuffer before doing anything! #include "gl/frame.hpp"
-    window.get_frame()->clear();
-    // The tz::gl::Object needs to know in which buffer the indices are stored. Because the Manager did this for us, we will need to ask it:
-    std::size_t manager_ibo_id = man.get_indices();
-    manager_object.render(manager_ibo_id);
-    // Rendering operations will go here. Including clearing the window once we have something drawing.
-    tz::update(); // Invoke the global update pipeline. This must be done every frame to update any debug-ui and poll for input events.
-    window.update(); // Also must be done every frame, or the OS might think the window is inactive and kill it.
-}
+tz::gl::RenderPassBuilder pass_builder;
+pass_builder.add_pass(tz::gl::RenderPassAttachment::Colour);
+tz::gl::RenderPass render_pass = device.create_render_pass(pass_builder);
 ```
-If you run this, you are likely not to see anything. If you have a particularly old and lenient graphics card, then you may well see a triangle! This is because we're missing a shader.
+
+Now all we need is a shader and then we can build our renderer.
 
 ## Shader Setup
 
-Create a constant within your program to store the following simple shader sources:
+Create two shader files in the same directory as your source file.
 
-Vertex Shader:
+The vertex shader is simple -- We provided mesh vertex positions in clip-space, so no transformation is needed.
+triangle.vertex.glsl:
 ```glsl
-#version 430
-layout(location = 0) in vec3 pos;
+#version 450
+#pragma shader_stage(vertex)
+
+layout(location = 0) in vec3 position;
+// These are other tz::gl::Vertex attributes. We don't use them but we still need to specify them here.
+layout(location = 1) in vec2 texcoord;
+layout(location = 2) in vec3 normal;
+layout(location = 3) in vec3 tangent;
+layout(location = 4) in vec3 bitangent;
 void main()
 {
-    gl_Position = pos;
+    gl_Position = vec4(position, 1.0);
 }
 ```
 
-Fragment Shader:
+We're just going to use a solid colour for the sake of simplicity.
+triangle.fragment.glsl:
 ```glsl
-#version 430
-out vec4 frag_colour;
+#version 450
+#extension GL_ARB_separate_shader_objects : enable
+#pragma shader_stage(fragment)
+
+layout(location = 0) out vec4 output_colour;
+
 void main()
 {
-    frag_colour = vec4(1.0, 0.0, 0.0, 1.0); // let's have a solid red triangle.
+    output_colour = vec4(1.0, 1.0, 1.0, 1.0);
 }
 ```
 
-Now we will need to construct a Shader Program consisting of this vertex and fragment shader. After that, we will need to bind its state every frame before rendering the `tz::gl::Object`. This will require the includes "gl/shader.hpp" and "gl/shader_compiler.hpp" and the following can be done in the render-setup after the mesh data is setup:
+Now we will need to construct a Shader Program consisting of this vertex and fragment shader. Topaz handles external shader files differently, as Vulkan and OpenGL handle these very differently. The details are irrelevant to you, but the only thing we need to do is inform the engine that it specifically uses these shader files in the CMake flags:
 
+```cmake
+# Assume target 'triangle' represents this C++ program.
+# Simply add the shaders as dependencies -- The path to the shaders is relative so be careful:
+add_shader(
+    TARGET triangle
+    SHADERS 
+        triangle.vertex.glsl
+        triangle.fragment.glsl
+)
+```
+Now we can go back to C++ and create the shader program.
 ```cpp
 // Create the shader program and provide the shader source.
-tz::gl::ShaderProgram my_shader;
-tz::gl::Shader* vertex = my_shader.emplace(tz::gl::ShaderType::Vertex, my_vertex_shader_source_string);
-tz::gl::Shader* fragment = my_shader.emplace(tz::gl::ShaderType::Fragment, my_fragment_shader_source_string);
-// Create a shadercompiler which will compile & link the shaders for us.
-tz::gl::ShaderCompiler compiler;
-compiler.compile(*vertex);
-compiler.compile(*fragment);
-compiler.link(my_shader);
+tz::gl::ShaderBuilder shader_builder;
+shader_builder.set_shader_file(tz::gl::ShaderType::VertexShader, "./triangle.vertex.glsl");
+shader_builder.set_shader_file(tz::gl::ShaderType::FragmentShader, "./triangle.fragment.glsl");
+
+tz::gl::Shader shader = device.create_shader(shader_builder);
 ```
-## Finale
-Finally, we simply bind the shader within the update loop, then we should see a red triangle.
+## Renderer
+Finally, we can create the renderer!
 ```cpp
-// Update loop!
-while(!window.is_close_requested())
+tz::gl::RendererBuilder renderer_builder;
+renderer_builder.set_input(mesh_input);
+renderer_builder.set_output(tz::window());
+renderer_builder.set_render_pass(render_pass);
+renderer_builder.set_shader(shader);
+
+tz::gl::Renderer renderer = device.create_renderer(renderer_builder);
+```
+
+## Finale
+Now that we have everything ready, rendering the triangle every frame is dead-easy:
+```cpp
+while(!tz::window().is_close_requested())
 {
-    // Clear the window's framebuffer before doing anything! #include "gl/frame.hpp"
-    window.get_frame()->clear();
-    // Bind the shader!
-    my_shader.bind();
-    // The tz::gl::Object needs to know in which buffer the indices are stored. Because the Manager did this for us, we will need to ask it:
-    std::size_t manager_ibo_id = man.get_indices();
-    manager_object.render(manager_ibo_id);
-    // Rendering operations will go here. Including clearing the window once we have something drawing.
-    tz::update(); // Invoke the global update pipeline. This must be done every frame to update any debug-ui and poll for input events.
-    window.update(); // Also must be done every frame, or the OS might think the window is inactive and kill it.
+    tz::window().update();
+    renderer.render();
 }
 ```
 
-## Notes
-You may notice that the triangle is one-sided. This is because Topaz culls back-faces by default, unlike normal OpenGL programs where no culling is performed by default. You can use the debug-ui to enable/disable this if you like, however you can also programmatically disable culling by placing the following code fragment somewhere within the render setup (after `tz::initialise(...)` and its brace but before the update loop):
-`tz::get().render_settings().set_culling(tz::RenderSettings::CullTarget::Nothing);`
+# Full Code
+```cpp
+#include "core/tz.hpp"
+#include "core/vector.hpp"
+#include "gl/device.hpp"
+#include "gl/render_pass.hpp"
+#include "gl/renderer.hpp"
+#include "gl/resource.hpp"
+#include "gl/mesh.hpp"
+#include "gl/shader.hpp"
+
+int main()
+{
+    constexpr tz::GameInfo info{"My First Triangle", tz::EngineInfo::Version{1, 0, 0}, tz::info()};
+    tz::initialise(info);
+    {
+        tz::gl::DeviceBuilder device_builder;
+        tz::gl::Device device{device_builder};
+
+        tz::gl::RenderPassBuilder pass_builder;
+        pass_builder.add_pass(tz::gl::RenderPassAttachment::Colour);
+        tz::gl::RenderPass render_pass = device.create_render_pass(pass_builder);
+
+        tz::gl::ShaderBuilder shader_builder;
+        shader_builder.set_shader_file(tz::gl::ShaderType::VertexShader, "./triangle.vertex.glsl");
+        shader_builder.set_shader_file(tz::gl::ShaderType::FragmentShader, "./triangle.fragment.glsl");
+
+        tz::gl::Shader shader = device.create_shader(shader_builder);
+
+        tz::gl::RendererBuilder renderer_builder;
+        tz::gl::Mesh mesh;
+        mesh.vertices =
+        {
+            tz::gl::Vertex{{-0.5f, -0.5f, 0.0f}, {1.0f, 0.0f}, {}, {}, {}},
+            tz::gl::Vertex{{0.5f, -0.5f, 0.0f}, {0.0f, 0.0f}, {}, {}, {}},
+            tz::gl::Vertex{{0.5f, 0.5f, 0.0f}, {0.0f, 1.0f}, {}, {}, {}}
+        };
+        mesh.indices =
+        {
+            0, 1, 2
+        };
+        tz::gl::MeshInput mesh_input{mesh};
+
+        renderer_builder.set_input(mesh_input);
+        renderer_builder.set_output(tz::window());
+        renderer_builder.set_render_pass(render_pass);
+        renderer_builder.set_shader(shader);
+        tz::gl::Renderer renderer = device.create_renderer(renderer_builder);
+        while(!tz::window().is_close_requested())
+        {
+            tz::window().update();
+            renderer.render();
+        }
+    }
+    tz::terminate();
+}
+```
