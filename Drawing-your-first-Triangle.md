@@ -1,8 +1,4 @@
-## Drawing a triangle with pure tz::gl
-
-Note that the graphics portion of Topaz is comprised of two modules. `tz::gl` is the low-level portion of the module. This tutorial will purely focus on tz::gl and not use any higher-level rendering features at all. This means we'll be knee-deep in the graphics pipeline muck and we're essentially using OpenGL wrappers here. The higher-level `tz::render` module can be used to abstract away much of what's going on here, but that will not be covered for now as it's important to understand what will be going on under-the-hood.
-
-Incase you haven't setup a Topaz application before, see the ["Hello World!" tutorial here.](https://github.com/Harrand/Topaz/wiki/Hello-World-in-a-Topaz-Application)
+# Drawing a triangle with pure tz::gl
 
 ## Topaz Initialisation
 
@@ -211,3 +207,7 @@ int main()
     tz::terminate();
 }
 ```
+
+## Learning Resources
+* If in doubt, check the [documentation](https://harrand.github.io/Topaz/).
+* You can find plenty of demos to learn from [within the demos subdirectory](https://github.com/Harrand/Topaz/tree/master/demo/gl). The 'tz_triangle_demo' is extremely similar to this example program.
