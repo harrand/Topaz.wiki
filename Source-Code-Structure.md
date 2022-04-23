@@ -11,6 +11,7 @@ Topaz core is richly documented, you can find the documentation for the core lib
 The graphics library is the most complicated module, because it has platform-dependent code. At present, Topaz supports the following graphics APIs:
 * OpenGL 4.5
 * Vulkan 1.2
+
 The graphics library exposes a high-level interface via the `tz::gl` namespace. In addition, each graphics API has its own frontend and backend implementation. These are also documented but are not user-facing, those using the engine only need concern themselves with the public API.
 
 The public API can mainly be found in [Topaz/src/gl/api](https://github.com/Harrand/Topaz/tree/master/src/gl/api). This includes renderers, devices and resources. However, specific larger features are not implemented here. The rest of that can be found above the api directory in src/gl.
