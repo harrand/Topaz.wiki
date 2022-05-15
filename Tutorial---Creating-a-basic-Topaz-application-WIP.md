@@ -3,17 +3,17 @@ This tutorial does not require any specific development environment. For the sak
 
 For this tutorial we'll call the project 'Tutorial'. Simply create a new project in your IDE, create a directory or clone an empty repository if you want your project to be on GitHub/equivalent.
 
-img goes here
+![ghwiki](https://user-images.githubusercontent.com/15001925/168499705-2011d8a5-da0f-4001-a94a-d651668ab059.png)
 
 ## Obtaining the engine
 You should checkout the directory in a subdirectory in your project directory. You don't have to give this any particular name, although you should be consistent. In this tutorial, we will clone Topaz into the 'Tutorial/engine' subdirectory. **Make sure you checkout Topaz recursively!**
 
-img goes here
+![ghwiki](https://user-images.githubusercontent.com/15001925/168499738-cd63f9b8-3135-4de4-88da-491a3300a53a.png)
 
 ## Initialising the project
 Create a new `CMakeLists.txt` within the top-level 'Tutorial' directory. Name your project, minimum cmake version and then add 'engine' as a subdirectory, so Topaz' cmakelists is included.
 
-img goes here
+![ghwiki](https://user-images.githubusercontent.com/15001925/168499763-0914b51a-80a7-48c0-9d6a-e0cc36a0918f.png)
 
 ## Running the Demo (Optional)
 You can skip this step if you already know your machine supports the engine.
@@ -27,7 +27,7 @@ This should create the 'Tutorial/build/vulkan_debug' subdirectory. Change into t
 
 Build and run the target known as `tz_triangle_demo` and then run it. You should see a window open displaying a coloured triangle. If you do, great! If not, you should proceed to troubleshooting (or attempt an OpenGL build instead). It should look something like this:
 
-img goes here
+![ghwiki](https://user-images.githubusercontent.com/15001925/168499790-280f7df3-656a-498e-9065-40296f9e9ebe.png)
 
 ## Creating the game application
 Create a `main.cpp` file in the top-level Tutorial directory. It can be a simple hello-world application, no magic yet. Once you're done, open up the top-level cmakelists once again and let's create the game target. Add the following call:
@@ -147,7 +147,7 @@ Finally, let's render one triangle every frame. Place this code-fragment inside 
 
 Build and run one more time, and you should see a glorious black triangle staring back at you.
 
-img here
+![ghwiki](https://user-images.githubusercontent.com/15001925/168499808-3ccd4610-3532-4a85-b0d6-26abe5943cbc.png)
 
 # Final Code
 main.cpp
