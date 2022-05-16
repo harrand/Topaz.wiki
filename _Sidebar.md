@@ -6,4 +6,5 @@
 * [Tests](https://github.com/Harrand/Topaz/wiki/Tests)
 
 ### Tutorials
-* WIP, sorry ;)
+* [Introduction](https://github.com/Harrand/Topaz/wiki/Tutorial:-Introduction)
+* [Creating a basic Topaz application](https://github.com/Harrand/Topaz/wiki/Tutorial:-Creating-a-basic-Topaz-application)
