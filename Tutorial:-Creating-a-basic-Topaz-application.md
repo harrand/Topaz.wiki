@@ -128,11 +128,14 @@ Before we go further, double-check that the application still builds and runs! Y
 
 Let's finally create the renderer. Firstly we will need to include the `gl/renderer.hpp` header. We will create the renderer after initialising topaz, but before we enter the while-loop:
 ```cpp
-tz::gl::RendererInfo info;
-info.shader().set_shader(tz::gl::ShaderStage::Vertex, ImportedShaderSource(triangle, vertex));
-info.shader().set_shader(tz::gl::ShaderStage::Fragment, ImportedShaderSource(triangle, fragment));
-// Don't forget to set the clear (background) colour! The triangle is black so if you don't do this it will be invisible against the black background!
-info.set_clear_colour({1.0f, 0.0f, 0.0f, 1.0f});
+// Extra scope because destructors must invoke before we terminate.
+{
+	tz::gl::RendererInfo info;
+	info.shader().set_shader(tz::gl::ShaderStage::Vertex, ImportedShaderSource(triangle, vertex));
+	info.shader().set_shader(tz::gl::ShaderStage::Fragment, ImportedShaderSource(triangle, fragment));
+	// Don't forget to set the clear (background) colour! The triangle is black so if you don't do this it will be invisible against the black background!
+	info.set_clear_colour({1.0f, 0.0f, 0.0f, 1.0f});
+}
 ```
 
 We're almost there! Now we've described what our renderer will do, we should actually create it and then do the rendering every frame. We will need a `tz::gl::Device` to create the renderer. It is used to manage renderers and make sure they cope with changes in conditions (such as if the window is resized). You cannot create a renderer without a device, but devices do not require anything special to construct:
@@ -164,18 +167,19 @@ main.cpp
 int main()
 {
 	tz::initialise();
-
-	tz::gl::RendererInfo info;
-	info.shader().set_shader(tz::gl::ShaderStage::Vertex, ImportedShaderSource(triangle, vertex));
-	info.shader().set_shader(tz::gl::ShaderStage::Fragment, ImportedShaderSource(triangle, fragment));
-	info.set_clear_colour({1.0f, 0.0f, 0.0f, 1.0f});
-
-	tz::gl::Device device;
-	tz::gl::Renderer renderer = device.create_renderer(info);
-	while(!tz::window().is_close_requested())
 	{
-		tz::window().update();
-		renderer.render(1);
+		tz::gl::RendererInfo info;
+		info.shader().set_shader(tz::gl::ShaderStage::Vertex, ImportedShaderSource(triangle, vertex));
+		info.shader().set_shader(tz::gl::ShaderStage::Fragment, ImportedShaderSource(triangle, fragment));
+		info.set_clear_colour({1.0f, 0.0f, 0.0f, 1.0f});
+
+		tz::gl::Device device;
+		tz::gl::Renderer renderer = device.create_renderer(info);
+		while(!tz::window().is_close_requested())
+		{
+			tz::window().update();
+			renderer.render(1);
+		}
 	}
 	tz::terminate();
 	return 0;
