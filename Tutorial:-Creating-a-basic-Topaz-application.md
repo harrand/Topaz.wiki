@@ -186,3 +186,7 @@ int main()
 }
 
 ```
+
+As a final note, remember that the renderer API is renderer-agnostic, meaning you can easily create an opengl configuration and run the tutorial on OpenGL aswell. Simply follow this tutorial again, but replacing 'vulkan' with 'opengl'.
+
+It is completely upto you whether you want to target vulkan or opengl. The idea is that you can build/run your application for either config at any time, entirely free of headaches. If your game does not function identically across both renderers, then you have either discovered a bug in your code or an issue with the engine! If you confirm it's the latter, do raise an issue!
