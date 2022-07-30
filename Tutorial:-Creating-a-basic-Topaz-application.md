@@ -46,7 +46,7 @@ Let's make our source file open a window now. To do this, we simply initialise t
 main.cpp
 ========
 ```cpp
-#include "core/tz.hpp"
+#include "tz/core/tz.hpp"
 
 int main()
 {
@@ -126,7 +126,7 @@ And do the same for the fragment shader. This macro is found in `gl/imported_sha
 
 Before we go further, double-check that the application still builds and runs! You should notice the executable size increase slightly, but no other behavioural change should be present because we're not using the shader yet.
 
-Let's finally create the renderer. Firstly we will need to include the `gl/renderer.hpp` header. We will create the renderer after initialising topaz, but before we enter the while-loop:
+Let's finally create the renderer. Firstly we will need to include the `tz/gl/renderer.hpp` header. We will create the renderer after initialising topaz, but before we enter the while-loop:
 ```cpp
 // Extra scope because destructors must invoke before we terminate.
 {
@@ -156,10 +156,10 @@ Build and run one more time, and you should see a glorious black triangle starin
 main.cpp
 ========
 ```cpp
-#include "core/tz.hpp"
-#include "gl/imported_shaders.hpp"
-#include "gl/device.hpp"
-#include "gl/renderer.hpp"
+#include "tz/core/tz.hpp"
+#include "tz/gl/imported_shaders.hpp"
+#include "tz/gl/device.hpp"
+#include "tz/gl/renderer.hpp"
 
 #include ImportedShaderHeader(triangle, vertex)
 #include ImportedShaderHeader(triangle, fragment)
