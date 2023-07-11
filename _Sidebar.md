@@ -4,7 +4,6 @@
 * [Source Code Structure](https://github.com/Harrand/Topaz/wiki/Source-Code-Structure)
 * [Demos](https://github.com/Harrand/Topaz/wiki/Demos)
 * [Tests](https://github.com/Harrand/Topaz/wiki/Tests)
-* [Resources](https://github.com/Harrand/Topaz/wiki/Resources)
 
 ### Pages
 * [Renderers](https://github.com/harrand/Topaz/wiki/Renderers)
