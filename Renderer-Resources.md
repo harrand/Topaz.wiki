@@ -1,5 +1,3 @@
-# Renderer Resources
-Renderers can have any number of resources, including none!
 ## Resource Type
 Resources can be one of [two types](https://harrand.github.io/Topaz/group__tz__gl2__res.html#ga4a7818551bb2ef3d04edb95ec731d041).
 ### [Buffer Resources](https://harrand.github.io/Topaz/classtz_1_1gl_1_1buffer__resource.html)
