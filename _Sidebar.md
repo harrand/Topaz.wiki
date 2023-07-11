@@ -7,8 +7,8 @@
 * [Resources](https://github.com/Harrand/Topaz/wiki/Resources)
 
 ### Pages
-[Renderers](https://github.com/harrand/Topaz/wiki/Renderers)
-[Renderer Resources](https://github.com/harrand/Topaz/wiki/Renderer-Resources)
+* [Renderers](https://github.com/harrand/Topaz/wiki/Renderers)
+* [Renderer Resources](https://github.com/harrand/Topaz/wiki/Renderer-Resources)
 
 ### Tutorials
 * [Introduction](https://github.com/Harrand/Topaz/wiki/Tutorial:-Introduction)
