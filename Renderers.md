@@ -29,7 +29,7 @@ tz::gl::get_device().render_graph = {ren};
 Everything should look reasonable here, aside from the last line.
 
 ### Render Graph
-
+We can proceed no further without understanding what a render graph is. However, this is a complicated topic.
 
 ## Using a Compute Renderer
 Using a compute renderer is very similar to a graphics renderer. However, some features and operations are not available to compute renderers, aswell as compute renderers having some of its own unique operations.
