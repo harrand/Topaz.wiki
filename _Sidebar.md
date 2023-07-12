@@ -5,9 +5,11 @@
 * [Demos](https://github.com/Harrand/Topaz/wiki/Demos)
 * [Tests](https://github.com/Harrand/Topaz/wiki/Tests)
 
-### Pages
+### Graphics Library
+* [Device](https://github.com/harrand/Topaz/wiki/Device)
 * [Renderers](https://github.com/harrand/Topaz/wiki/Renderers)
 * [Renderer Resources](https://github.com/harrand/Topaz/wiki/Renderer-Resources)
+* [Render Graph](https://github.com/harrand/Topaz/wiki/Render-Graph)
 
 ### Tutorials
 * [Introduction](https://github.com/Harrand/Topaz/wiki/Tutorial:-Introduction)
