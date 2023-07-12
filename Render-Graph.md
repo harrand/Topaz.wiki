@@ -49,4 +49,6 @@ A renderer may depend, or be depended on by any number of other renderers. It is
 ## Render Graph Availability
 In [Topaz 4.0](https://github.com/harrand/Topaz/releases/tag/4.0.0) and onwards, the render graph feature is available, which is attached to the global [Device](https://github.com/harrand/Topaz/wiki/Device) via `tz::gl::get_device().render_graph()`.
 
-In [Topaz 3.6.1](https://github.com/harrand/Topaz/releases/tag/3.6.1) or earlier, there is no concept of a render graph, and the only way to synchronise renderers is to use [`tz::gl::renderer_option::render_wait`](https://harrand.github.io/Topaz/group__tz__gl2__renderer.html#gac6f74feb8cd57f49c051f5d83a12be5d). For this reason, it is highly recommended to use Topaz 4.0 or later if your render work is not trivial.
+In [Topaz 3.6.1](https://github.com/harrand/Topaz/releases/tag/3.6.1) or earlier, there is no concept of a render graph, and the only way to synchronise renderers is to use [`tz::gl::renderer_option::render_wait`](https://harrand.github.io/Topaz/group__tz__gl2__renderer.html#gac6f74feb8cd57f49c051f5d83a12be5d). It is also important to note that `tz::gl::device::render()` does not exist in these older versions, instead you are expected to retrieve the underlying renderer objects via `tz::gl::get_device().get_renderer(my_renderer_handle)` and invoke `render()` on that instead.
+
+For these reasons, it is highly recommended to use Topaz 4.0 or later if your render work is not trivial.
