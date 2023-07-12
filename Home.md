@@ -1,5 +1,9 @@
 ## Welcome to Topaz
-This wiki does not contain documentation. You'll find that [elsewhere](https://harrand.github.io/Topaz/). Here you will find practical examples and explanations of the more complicated features of the engine.
-## Categories
-* [Demos](https://github.com/Harrand/Topaz/wiki/Demos)
-* [Tests](https://github.com/Harrand/Topaz/wiki/Tests)
+
+Please note that the Wiki is intended for users of [Topaz 4.0.0](https://github.com/harrand/Topaz/releases/tag/4.0.0).
+
+### Main Categories
+* [Tutorial Introduction](https://github.com/Harrand/Topaz/wiki/Tutorial:-Introduction)
+* [Quick Start Guide](https://github.com/Harrand/Topaz/wiki/Quick-Start-Guide)
+* [Documentation](https://harrand.github.io/Topaz/)
+
