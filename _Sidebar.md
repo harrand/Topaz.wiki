@@ -6,6 +6,7 @@
 * [Tests](https://github.com/Harrand/Topaz/wiki/Tests)
 
 ### Graphics Library
+* [FAQ](https://github.com/harrand/Topaz/wiki/Graphics-Library-FAQ)
 * [Device](https://github.com/harrand/Topaz/wiki/Device)
 * [Renderers](https://github.com/harrand/Topaz/wiki/Renderers)
 * [Renderer Resources](https://github.com/harrand/Topaz/wiki/Renderer-Resources)
